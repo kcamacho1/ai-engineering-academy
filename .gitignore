@@ -1,0 +1,5 @@
+*.backup.json
+ai-academy-progress*.json
+.env
+__pycache__/
+.DS_Store

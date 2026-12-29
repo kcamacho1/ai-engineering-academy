@@ -1,0 +1,772 @@
+{
+  "phases": [
+    {
+      "id": 1,
+      "title": "Mathematics and data engineering",
+      "objective": "Represent data mathematically, prepare a trustworthy dataset and communicate its limitations.",
+      "resources": [
+        {
+          "name": "3Blue1Brown linear algebra",
+          "url": "https://www.manning.com/livevideo/3blue1brown-essence-of-linear-algebra"
+        },
+        {
+          "name": "Essence of calculus",
+          "url": "https://www.youtube.com/watch?v=WUvTyaaNkzM"
+        },
+        {
+          "name": "Kaggle Learn",
+          "url": "https://www.kaggle.com/Learn"
+        },
+        {
+          "name": "Google ML Crash Course",
+          "url": "https://developers.google.com/machine-learning/crash-course"
+        }
+      ],
+      "lessons": [
+        {
+          "id": 1,
+          "title": "Vectors and matrices",
+          "learn": "3Blue1Brown: vectors, linear combinations, matrix transformations. Compute dimensions, dot products and norms.",
+          "lab": "Implement dot product manually, then NumPy; compare with matrix multiplication. Design synthetic device-event schema (device ID, model category, timestamp, age, maintenance interval, temperature, battery condition, outcome).",
+          "check": "Explain why matrix dimensions must align; verify three hand calculations with NumPy."
+        },
+        {
+          "id": 2,
+          "title": "Probability and statistics",
+          "learn": "Google MLCC numerical data/dataset modules. Mean, median, spread, distributions, conditional probability, correlation vs causation.",
+          "lab": "Generate a seeded synthetic dataset; plot distributions, missingness and a correlation matrix. Compute P(failure given low battery) with counts and explain confounding.",
+          "check": "Correctly interpret conditional probability and explain why correlation does not establish cause."
+        },
+        {
+          "id": 3,
+          "title": "Calculus and optimization",
+          "learn": "3Blue1Brown calculus opening series and Google MLCC linear regression introduction. Derivatives, partial derivatives, gradients and learning rates.",
+          "lab": "Derive squared-error gradient for one parameter. Implement gradient descent in NumPy, graph loss vs iteration. Add data validation and feature scaling.",
+          "check": "Gradient agrees with finite-difference check within reasonable tolerance; explain divergence at high learning rate."
+        },
+        {
+          "id": 4,
+          "title": "Data wrangling",
+          "learn": "Kaggle Pandas: filtering, grouping, missing values, joins and types. Review reproducibility.",
+          "lab": "Clean synthetic device data, remove duplicate events, handle missingness, produce summary tables and data dictionary.",
+          "check": "Tests reject invalid timestamps/ranges, deterministic generation, no unexplained dropped records."
+        }
+      ],
+      "project": {
+        "title": "MedTech Data Explorer",
+        "details": [
+          {
+            "label": "Problem",
+            "text": "Help a fictional biomedical team understand maintenance patterns, not predict patient outcomes."
+          },
+          {
+            "label": "Inputs",
+            "text": "1,000+ generated records, with documented variable assumptions, random seed and missing/duplicate examples."
+          },
+          {
+            "label": "Build sequence",
+            "text": "schema → generator → validation/cleaning → exploratory notebooks → simple Streamlit or FastAPI dashboard."
+          },
+          {
+            "label": "Requirements",
+            "text": "show record count, category, maintenance trends, missingness, correlation chart and known limitations. Provide CSV export only for the synthetic sample."
+          },
+          {
+            "label": "Deliverables",
+            "text": "dataset generator, data dictionary, cleaned dataset pipeline, dashboard screenshot, tests and README."
+          },
+          {
+            "label": "Acceptance",
+            "text": "repeat generation with same seed; pass all schema tests; explain three observations and one confounder. No claim about real device failure rates."
+          },
+          {
+            "label": "Portfolio link",
+            "text": "foundation for your MedTech Risk Dashboard."
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "title": "Classical machine learning",
+      "objective": "Train, compare and evaluate supervised models with defensible testing.",
+      "resources": [
+        {
+          "name": "Google ML Crash Course",
+          "url": "https://developers.google.com/machine-learning/crash-course"
+        },
+        {
+          "name": "Kaggle Intro to ML",
+          "url": "https://www.kaggle.com/learn/intro-to-machine-learning"
+        },
+        {
+          "name": "Google MLCC exercises",
+          "url": "https://developers.google.com/machine-learning/crash-course/exercises"
+        }
+      ],
+      "lessons": [
+        {
+          "id": 5,
+          "title": "Baselines and regression",
+          "learn": "Google linear regression; Kaggle model basics, decision trees and validation. Understand features, targets, MAE and RMSE.",
+          "lab": "Predict synthetic maintenance workload from historical features; compare a mean baseline and regression model. Start a separate binary future-event dataset.",
+          "check": "Calculate MAE by hand; distinguish regression from classification, avoid future information."
+        },
+        {
+          "id": 6,
+          "title": "Classification",
+          "learn": "Google logistic regression/classification: decision thresholds, confusion matrix, precision, recall, F1 and ROC/AUC.",
+          "lab": "Train logistic regression; compare majority baseline; plot PR curve and examine class imbalance. Split by device or time to prevent leakage.",
+          "check": "Explain false positive/negative tradeoff and why accuracy can mislead."
+        },
+        {
+          "id": 7,
+          "title": "Trees and tuning",
+          "learn": "Kaggle validation, underfitting/overfitting, random forests. Build preprocessing with a sklearn Pipeline, cross-validation and limited parameter search.",
+          "lab": "Compare logistic regression, decision tree and random forest on validation folds; investigate feature importance cautiously.",
+          "check": "Reproduce cross-validation; identify a leakage variable and remove it; leave test set untouched."
+        },
+        {
+          "id": 8,
+          "title": "Evaluation and delivery",
+          "learn": "Google overfitting and fairness modules; review metrics and error analysis.",
+          "lab": "Freeze the best validation choice, run held-out test once, document uncertainty and feature drift. Expose score and educational limitations in a dashboard.",
+          "check": "Report baseline, precision, recall, F1 and test split definition; show three error cases."
+        }
+      ],
+      "project": {
+        "title": "MedTech Risk Dashboard: ML edition",
+        "details": [
+          {
+            "label": "Problem",
+            "text": "Rank fictional equipment for maintenance review using simulated future event labels."
+          },
+          {
+            "label": "Architecture",
+            "text": "synthetic history → leakage-safe feature pipeline → baseline/models → calibrated or clearly labeled uncalibrated scores → read-only dashboard."
+          },
+          {
+            "label": "Requirements",
+            "text": "two model families, grouped/time split, fixed seed, comparison report, threshold controls and limitations."
+          },
+          {
+            "label": "Acceptance",
+            "text": "reproducible metrics; no training on held-out groups; model compared against baseline; disclose if it fails to beat baseline. Report precision/recall rather than asserting a universal target."
+          },
+          {
+            "label": "Deliverables",
+            "text": "trained pipeline artifact (trusted local use only), evaluation notebook, model card, dashboard and tests. Never use this to prioritize actual patient equipment without institutional validation."
+          },
+          {
+            "label": "Career checkpoint",
+            "text": "Junior ML/AI project candidate; optional AWS AI Practitioner prep after Phase 2 or 4."
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "title": "Deep learning",
+      "objective": "Implement a training loop, understand backpropagation and evaluate image models.",
+      "resources": [
+        {
+          "name": "PyTorch Learn the Basics",
+          "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+        },
+        {
+          "name": "fast.ai Practical Deep Learning",
+          "url": "https://course.fast.ai/"
+        },
+        {
+          "name": "fast.ai free book",
+          "url": "https://course.fast.ai/Resources/book"
+        }
+      ],
+      "lessons": [
+        {
+          "id": 9,
+          "title": "Tensors and neural nets",
+          "learn": "PyTorch Quickstart, Tensors, Datasets/DataLoaders; activation functions and dense layers.",
+          "lab": "Train a tiny MLP on FashionMNIST or a small tabular dataset; implement batch handling; write input/output shape tests.",
+          "check": "Explain tensor shape, batch dimension and forward pass."
+        },
+        {
+          "id": 10,
+          "title": "Loss, gradients, training",
+          "learn": "PyTorch Build Model, Autograd, Optimization; fast.ai foundations.",
+          "lab": "Implement training/evaluation loops; log loss; compare learning rates and optimizers; save weights.",
+          "check": "Explain gradient accumulation, train/eval mode and why held-out loss matters."
+        },
+        {
+          "id": 11,
+          "title": "Computer vision",
+          "learn": "fast.ai image classification and transfer learning; augmentation, CNN intuition, precision/recall.",
+          "lab": "Gather your own photos of resistors, capacitors and diodes (or use a licensed dataset); split by physical item/session; compare small CNN and pretrained features.",
+          "check": "Prevent near-duplicate leakage; show confusion matrix and misclassified examples."
+        },
+        {
+          "id": 12,
+          "title": "Inference and evaluation",
+          "learn": "PyTorch Save & Load Model; inference, batching and limitations.",
+          "lab": "Create image upload demo, preprocessing pipeline, class scores and abstain threshold tuned on validation. Measure CPU inference time.",
+          "check": "Test valid/invalid image types, size limits and low confidence; document accuracy by class and speed."
+        }
+      ],
+      "project": {
+        "title": "Electronic Component Vision Classifier",
+        "details": [
+          {
+            "label": "Problem",
+            "text": "Identify common components from photos for an educational electronics bench."
+          },
+          {
+            "label": "Data",
+            "text": "your own labeled images across lighting/backgrounds, preferably 30+ distinct items or sessions per class where feasible; if not, disclose sample limitations. Keep a public benchmark fallback."
+          },
+          {
+            "label": "Build",
+            "text": "dataset loader → baseline → small CNN/transfer-learning model → error analysis → demo."
+          },
+          {
+            "label": "Acceptance",
+            "text": "report macro F1, per-class recall, confusion matrix, held-out split design, median latency; abstain on low-confidence/unsupported photos; never infer electrical ratings from appearance alone."
+          },
+          {
+            "label": "Deliverables",
+            "text": "training script, model card, license notes, inference demo, tests and sample images."
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "title": "Large language models",
+      "objective": "Understand transformers, run local inference and evaluate model adaptation.",
+      "resources": [
+        {
+          "name": "Hugging Face LLM Course",
+          "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+        },
+        {
+          "name": "Hugging Face Learn",
+          "url": "https://huggingface.co/learn"
+        }
+      ],
+      "lessons": [
+        {
+          "id": 13,
+          "title": "Transformers and tokens",
+          "learn": "LLM course Chapter 1 and model usage: attention, autoregression, context windows, tokenization.",
+          "lab": "Tokenize sample synthetic advisory text; compare token counts; calculate an illustrative attention-weighted sum; run a small pretrained model.",
+          "check": "Describe next-token prediction vs search; distinguish context length from model memory."
+        },
+        {
+          "id": 14,
+          "title": "Local model inference",
+          "learn": "LLM course model usage/tokenizers; compare chat templates, temperature, sampling and quantization concepts.",
+          "lab": "Run two feasible local model configurations via Ollama; benchmark fixed prompts, time to first token, tokens/s and peak memory if available.",
+          "check": "Explain accuracy/latency/memory tradeoffs; log hardware and settings."
+        },
+        {
+          "id": 15,
+          "title": "Structured output and evaluation",
+          "learn": "LLM course fine-tuning fundamentals; prompt design, JSON schemas, dataset/label quality.",
+          "lab": "Build structured cybersecurity advisory summarizer using synthetic records. Validate output against a schema, retry safely and create 30 labeled examples.",
+          "check": "Compare two prompt variants against the same benchmark; detect unsupported claims and invalid JSON."
+        },
+        {
+          "id": 16,
+          "title": "Adaptation and comparison",
+          "learn": "LLM course advanced fine-tuning chapters; LoRA/QLoRA concepts, PEFT, training vs inference.",
+          "lab": "Optional small LoRA run on a free GPU or tiny local model; otherwise reproduce a tiny supervised experiment and plan a LoRA setup. Compare prompt-only baseline on held-out examples.",
+          "check": "Explain trainable adapters vs full fine-tuning; report quality/compute and avoid claiming training if not run."
+        }
+      ],
+      "project": {
+        "title": "Local Security Assistant v2",
+        "details": [
+          {
+            "label": "Problem",
+            "text": "Summarize synthetic advisories and classify security topics offline."
+          },
+          {
+            "label": "Build",
+            "text": "local model wrapper → structured advisory classifier → output validator → evaluation harness → frontend/API."
+          },
+          {
+            "label": "Acceptance",
+            "text": "30+ held-out test examples; report schema-valid rate, factual correctness and latency; target 95% valid JSON through validation/retry, or document gap. Agent has no arbitrary command execution or network access."
+          },
+          {
+            "label": "Deliverables",
+            "text": "benchmark CSV/JSON, prompt templates, local run guide, model license notes, tests, demo. Optional adapter checkpoint only if actually trained."
+          },
+          {
+            "label": "Credential gate",
+            "text": "NVIDIA NCA-GENL after this phase plus exam blueprint review and NVIDIA-specific practice."
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "title": "Retrieval-augmented generation",
+      "objective": "Build grounded document QA with measurable retrieval and answer quality.",
+      "resources": [
+        {
+          "name": "Qdrant Get Started tutorials",
+          "url": "https://qdrant.tech/documentation/tutorials-get-started/"
+        },
+        {
+          "name": "Hugging Face LLM Course",
+          "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+        }
+      ],
+      "lessons": [
+        {
+          "id": 17,
+          "title": "Ingestion and embeddings",
+          "learn": "Qdrant local semantic search: chunking, metadata, embeddings, cosine similarity.",
+          "lab": "Ingest 10+ public/authorized documents or authored fictional service notes; preserve document/page/section metadata. Compare chunk sizes.",
+          "check": "Explain why embeddings are not exact text matches; verify stable chunk IDs."
+        },
+        {
+          "id": 18,
+          "title": "Retrieval",
+          "learn": "Qdrant hybrid search: dense vs keyword retrieval and result fusion.",
+          "lab": "Build semantic index locally; compare keyword, dense, and hybrid retrieval on 25 labeled queries.",
+          "check": "Calculate Recall@k manually for a sample query; report test retrieval results."
+        },
+        {
+          "id": 19,
+          "title": "Grounded generation",
+          "learn": "LLM course model usage; context assembly, citations, no-answer policy.",
+          "lab": "Feed top passages to local model, require source IDs and validate that cited text was retrieved. Add out-of-scope queries.",
+          "check": "Correctly refuse unanswered questions; inspect unsupported answers and citation mismatch."
+        },
+        {
+          "id": 20,
+          "title": "Evaluation and UX",
+          "learn": "Review Qdrant retrieval tutorials; build evaluation harness for retrieval and generation separately.",
+          "lab": "Test 30–50 questions including unanswerable and adversarial document content; run two configurations, add source viewer and ingestion error handling.",
+          "check": "Report Recall@5, answer-supported fraction, refusal rate for unanswerable questions, latency."
+        }
+      ],
+      "project": {
+        "title": "Service Manual Knowledge Assistant",
+        "details": [
+          {
+            "label": "Problem",
+            "text": "Locate supporting passages in authorized/public or synthetic equipment reference material."
+          },
+          {
+            "label": "Architecture",
+            "text": "parser → chunks + metadata → local vector store → retrieval → local LLM → source validation → UI."
+          },
+          {
+            "label": "Requirements",
+            "text": "document-level metadata, citation viewer, retrieval comparison, refuse missing evidence, read-only answers, no live clinical instructions or device-control tools."
+          },
+          {
+            "label": "Acceptance",
+            "text": "≥30 benchmark questions; target Recall@5 ≥0.80 and ≥0.80 supported answers as aspirational targets; disclose measured outcomes; verify cited source IDs exist and no secrets are indexed."
+          },
+          {
+            "label": "Deliverables",
+            "text": "ingestion CLI, index rebuild instructions, labeled test set, evaluation report, architecture diagram and demo. Reuse retrieval components in Vulnerability Triage."
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "title": "AI agents and automation",
+      "objective": "Implement constrained tools, MCP integration, stateful workflows and reliable human approval.",
+      "resources": [
+        {
+          "name": "Hugging Face Agents Course",
+          "url": "https://huggingface.co/learn/agents-course/en/unit0/introduction"
+        },
+        {
+          "name": "Hugging Face MCP Course",
+          "url": "https://huggingface.co/learn/mcp-course/unit0/introduction"
+        },
+        {
+          "name": "LangChain Academy Introduction to LangGraph",
+          "url": "https://academy.langchain.com/courses/intro-to-langgraph"
+        }
+      ],
+      "lessons": [
+        {
+          "id": 21,
+          "title": "Tools and workflows",
+          "learn": "HF Agents Unit 1: tool definitions, observations, agent loops; structured outputs.",
+          "lab": "Implement three read-only Python tools for synthetic workflow inventory, duration lookup and rule-based feasibility check; enforce argument schemas.",
+          "check": "Distinguish deterministic workflow from agent; reject invalid tool args."
+        },
+        {
+          "id": 22,
+          "title": "MCP",
+          "learn": "HF MCP onboarding and fundamentals, first server/client exercises.",
+          "lab": "Build local MCP server exposing only mock business workflow data; integrate with approved local client and test permission boundaries.",
+          "check": "Explain client/server, tool/resource distinctions and risks of untrusted tool outputs."
+        },
+        {
+          "id": 23,
+          "title": "State and human oversight",
+          "learn": "LangGraph Modules 1–3 (graph, state, memory/human review concepts); cap loops and retries.",
+          "lab": "Develop graph: intake → analyze → generate options → policy review → draft report; use approval gate for any external action (simulated only).",
+          "check": "Tests show unsafe/unapproved action cannot run; workflow terminates within a step budget."
+        },
+        {
+          "id": 24,
+          "title": "Reliability and final assignment",
+          "learn": "HF Agents use cases/final assignment or LangGraph assistant module; evaluate agent behavior.",
+          "lab": "Add transparent recommendations, assumptions, estimated time savings using user-provided figures, deterministic calculation and error recovery. Benchmark 20 scenarios.",
+          "check": "Report task success, tool validity, approval bypass attempts blocked and observed failures."
+        }
+      ],
+      "project": {
+        "title": "Small Business AI Automation Consultant",
+        "details": [
+          {
+            "label": "Problem",
+            "text": "Analyze a small company's mock workflow and recommend practical automations, aligning with your business plan."
+          },
+          {
+            "label": "Inputs",
+            "text": "fictional process descriptions, volume, minutes/task, bottlenecks and business constraints."
+          },
+          {
+            "label": "Architecture",
+            "text": "intake form → read-only MCP tools → bounded agent graph → deterministic impact calculator → review → proposal."
+          },
+          {
+            "label": "Requirements",
+            "text": "business-friendly output, explain feasibility and assumptions, never connect to live customer systems by default, no money transfer or external writes. Mock actions and separate plan/execute modes."
+          },
+          {
+            "label": "Acceptance",
+            "text": "20+ scenarios with expected outputs; blocked unapproved actions in every policy test; arithmetic unit tests; evaluate missing information and invalid inputs."
+          },
+          {
+            "label": "Deliverables",
+            "text": "working UI, tool server, state diagram, approval tests, evaluation report; sample proposal with no unsupported ROI guarantees."
+          },
+          {
+            "label": "Credential gate",
+            "text": "HF Agents Unit 1 certificate; attempt Microsoft Applied Skills after completing Foundry-specific training if desired."
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "title": "MLOps and AI infrastructure",
+      "objective": "Package, deploy, monitor and maintain an AI service locally with a defensible operations workflow.",
+      "resources": [
+        {
+          "name": "Made With ML MLOps",
+          "url": "https://madewithml.com/courses/mlops/"
+        }
+      ],
+      "lessons": [
+        {
+          "id": 25,
+          "title": "APIs and testing",
+          "learn": "Made With ML design/testing/serving sections. Define contracts, health/readiness, versioning and test fixtures.",
+          "lab": "Wrap Project 2 or 4 in FastAPI; validate requests; add unit and integration tests, health endpoint and structured errors.",
+          "check": "Run tests without network and ensure bad inputs return safe errors."
+        },
+        {
+          "id": 26,
+          "title": "Containers and CI",
+          "learn": "Made With ML production/CI-CD material; learn Dockerfiles, image layers, build reproducibility and secrets.",
+          "lab": "Dockerize application and optional vector DB using local compose. Add GitHub Actions for lint/test/build; pin dependencies and avoid embedding secrets.",
+          "check": "Fresh clone runs using documented steps; CI catches deliberate test failure."
+        },
+        {
+          "id": 27,
+          "title": "Experiment tracking and performance",
+          "learn": "Made With ML tracking, training and monitoring. Learn artifact versioning, throughput, p50/p95 latency and drift indicators.",
+          "lab": "Log experiment IDs, metrics and config with MLflow or a simple local tracker; simulate workload, measure CPU memory/time; add structured redacted logs.",
+          "check": "Compare runs with identical test sets; explain p95 and alert threshold selection."
+        },
+        {
+          "id": 28,
+          "title": "Deployment and recovery",
+          "learn": "Made With ML deployment/monitoring sections; safe rollout, model version and rollback strategy.",
+          "lab": "Release a local container, add health check and monitor, test invalid model artifact and rollback to prior tagged release; write incident runbook.",
+          "check": "Demonstrate rollback, no credentials in logs, and a documented recovery procedure."
+        }
+      ],
+      "project": {
+        "title": "AI Service Production Kit",
+        "details": [
+          {
+            "label": "Problem",
+            "text": "Turn an existing AI prototype into a reproducible, testable service."
+          },
+          {
+            "label": "Scope",
+            "text": "one API + model, optional RAG store, local containers, CI, tracking, performance report, deployment and rollback."
+          },
+          {
+            "label": "Acceptance",
+            "text": "clean setup documented and tested; automated unit/integration suite; healthy endpoint; benchmark with at least 30 requests and p50/p95 latency; rollback demonstration; no secret leakage."
+          },
+          {
+            "label": "Deliverables",
+            "text": "Dockerfile, compose configuration, CI, versioned releases, model card, monitoring/runbook, architecture diagram."
+          },
+          {
+            "label": "Credential gate",
+            "text": "Azure AI-103 or AWS MLA-C02 after extended vendor-specific practice; CKAD requires additional Kubernetes training."
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "title": "AI cybersecurity",
+      "objective": "Threat-model, test and harden AI systems with authorization, measurable controls and audit evidence.",
+      "resources": [
+        {
+          "name": "MITRE ATLAS",
+          "url": "https://atlas.mitre.org/"
+        },
+        {
+          "name": "NIST AI RMF Playbook",
+          "url": "https://airc.nist.gov/airmf-resources/playbook/"
+        },
+        {
+          "name": "OWASP GenAI Security Project",
+          "url": "https://genai.owasp.org/"
+        }
+      ],
+      "lessons": [
+        {
+          "id": 29,
+          "title": "Threat models",
+          "learn": "MITRE ATLAS and OWASP GenAI risks; data flow, trust boundaries, threat actors, misuse cases.",
+          "lab": "Diagram Projects 5/6; enumerate assets, risk scenarios and controls; map 8+ risks to a threat taxonomy.",
+          "check": "Distinguish ordinary app security from AI-specific attack surfaces."
+        },
+        {
+          "id": 30,
+          "title": "Defensive evaluation",
+          "learn": "OWASP prompt injection and sensitive information risk; test instructions embedded in benign mock documents; security boundaries and secret minimization.",
+          "lab": "Write safe local test fixtures using synthetic canary values and harmless forbidden operations; compare pre/post controls.",
+          "check": "No synthetic canary leakage under test; untrusted documents cannot change tool permissions."
+        },
+        {
+          "id": 31,
+          "title": "Agent permissions and governance",
+          "learn": "NIST Playbook Govern, Map, Measure, Manage; privilege, provenance, logging, human review and data integrity.",
+          "lab": "Add tool allowlist, schema validation, separate approval, step limits, budget limits and redacted audit logging; write risk register.",
+          "check": "Automated denial tests for unauthorized tools and missing approval; log only necessary fields."
+        },
+        {
+          "id": 32,
+          "title": "Audit and hardening",
+          "learn": "Revisit ATLAS/OWASP/NIST; design repeatable assessment, severity, remediation and residual risk.",
+          "lab": "Run 30+ defensive regression cases; classify failures, patch, rerun, record results and produce executive/technical reports.",
+          "check": "All critical authorization tests pass; document remaining failures and residual risk without claiming universal protection."
+        }
+      ],
+      "project": {
+        "title": "Secure AI Evaluation Framework",
+        "details": [
+          {
+            "label": "Problem",
+            "text": "Help developers identify unsafe behaviors in their own AI applications."
+          },
+          {
+            "label": "Architecture",
+            "text": "local test fixtures → evaluation runner → policy checks → evidence → risk register → dashboard/report."
+          },
+          {
+            "label": "Requirements",
+            "text": "test unauthorized actions, bogus source citations, synthetic data leakage, untrusted document instructions, invalid tool parameters and loop termination. No real secrets, unauthorized systems or broadly deployable offensive tooling."
+          },
+          {
+            "label": "Acceptance",
+            "text": "at least 30 deterministic or repeatable fixtures; baseline vs hardened results; critical boundary tests must pass; explain stochastic behavior and limits of tests."
+          },
+          {
+            "label": "Deliverables",
+            "text": "harness, risk register, mitigation matrix, reproducible test evidence, threat model, executive summary."
+          },
+          {
+            "label": "Credential gate",
+            "text": "CompTIA SecAI+ after Phase 8 and exam-specific review; ISACA AAISM later if you earn full active CISSP/CISM."
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "title": "Edge AI and robotics",
+      "objective": "Integrate local perception and controlled actions into a safe demonstration using your Petoi robot or a simulator.",
+      "resources": [
+        {
+          "name": "Hugging Face Robotics Course",
+          "url": "https://huggingface.co/learn/robotics-course/en/unit0/1"
+        },
+        {
+          "name": "Hugging Face Learn",
+          "url": "https://huggingface.co/learn"
+        }
+      ],
+      "lessons": [
+        {
+          "id": 33,
+          "title": "Robotics foundations",
+          "learn": "Robotics course onboarding, sensors, actions, state and feedback; distinguish control loop from LLM.",
+          "lab": "Implement simulated robot interface with state, stop and discrete approved actions; create a state machine; test disconnect behavior.",
+          "check": "Show every invalid command is rejected and stop safely overrides other actions."
+        },
+        {
+          "id": 34,
+          "title": "Edge perception",
+          "learn": "HF robotics/computer vision material; inference tradeoffs, image preprocessing, latency.",
+          "lab": "Run a small detector/classifier on sample images or webcam in a safe static scene; measure CPU latency, confidence and false positives.",
+          "check": "Describe perception failure cases and trigger safe no-action behavior when uncertain."
+        },
+        {
+          "id": 35,
+          "title": "Planning and integration",
+          "learn": "HF robotics course robot learning concepts; high-level planning vs low-level safe control.",
+          "lab": "Local model produces structured action suggestions; deterministic validator enforces allowlist and movement limits; add human confirmation and simulation.",
+          "check": "Test malformed output, out-of-range actions, duplicate messages and disconnection."
+        },
+        {
+          "id": 36,
+          "title": "Hardware demo and evaluation",
+          "learn": "Review robotics safety, integration and evaluation. If hardware is compatible, connect per vendor documentation and start with supervised low-risk commands; otherwise retain simulator.",
+          "lab": "Demonstrate stop, one vetted action and rollback to neutral/rest state in clear controlled space. Run 20 simulation tests, then a few supervised hardware checks if safe.",
+          "check": "Stop/timeout tests pass; no LLM sends raw motor commands; disclose simulator-only scope if hardware not tested."
+        }
+      ],
+      "project": {
+        "title": "Petoi Local AI Companion",
+        "details": [
+          {
+            "label": "Problem",
+            "text": "Explore a constrained offline robot assistant without giving a language model unrestricted physical control."
+          },
+          {
+            "label": "Architecture",
+            "text": "camera/sensor input → local perception → LLM high-level suggestion → deterministic policy → human confirmation → Petoi approved motion interface."
+          },
+          {
+            "label": "Requirements",
+            "text": "explicit stop, rate and step limits, disconnect fail-safe, no camera upload, approved motion allowlist, supervised operation away from pets/people/edges and obstructions. Hardware is optional; no extra hardware purchase required."
+          },
+          {
+            "label": "Acceptance",
+            "text": "20+ simulated test cases; safe rejection for malformed/unauthorized inputs; measure end-to-end latency; document hardware configuration and limits. Hardware results only if actually tested."
+          },
+          {
+            "label": "Deliverables",
+            "text": "simulator, safe control interface, policy tests, architecture, short demo video or GIF, evaluation report and threat model."
+          },
+          {
+            "label": "Stretch topics",
+            "text": "ROS 2 nodes/topics/services, ONNX export, more sophisticated perception and TinyML, after learning basics. No credential necessary for this phase."
+          }
+        ]
+      }
+    }
+  ],
+  "certs": [
+    {
+      "id": 1,
+      "when": "Phase 1–2",
+      "name": "Kaggle Learn Pandas / Intro to Machine Learning certificates",
+      "url": "https://www.kaggle.com/Learn",
+      "fee": "$0",
+      "details": "Complete course exercises (availability may change). Course certificates; useful evidence for data/AI intern, junior analyst or junior ML project roles."
+    },
+    {
+      "id": 2,
+      "when": "Phase 2–4",
+      "name": "AWS Certified AI Practitioner",
+      "url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+      "fee": "$100",
+      "details": "Learn AWS Bedrock, SageMaker concepts, responsible AI, security and exam outline. Foundational; AI solutions associate, AI automation analyst, technical AI support. Optional if pursuing more technical certs."
+    },
+    {
+      "id": 3,
+      "when": "Phase 4–5",
+      "name": "NVIDIA Certified Associate: Generative AI LLMs (NCA-GENL)",
+      "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/",
+      "fee": "$125",
+      "details": "Review NVIDIA-specific tools, LLM app integration, data and evaluation blueprint. Associate generative AI developer, LLM application developer, junior AI engineer."
+    },
+    {
+      "id": 4,
+      "when": "Phase 6",
+      "name": "Hugging Face AI Agents Course Unit 1 certificate",
+      "url": "https://huggingface.co/learn/agents-course/en/unit1/get-your-certificate",
+      "fee": "$0",
+      "details": "Pass 80% of Unit 1 quiz; pursue final course credential if available and complete requirements. Course certificate; agent developer, AI automation developer portfolio evidence."
+    },
+    {
+      "id": 5,
+      "when": "Phase 6",
+      "name": "Microsoft Applied Skills: Develop an agent with integrated tools",
+      "url": "https://learn.microsoft.com/en-us/credentials/applied-skills/develop-an-agent-with-integrated-tools/",
+      "fee": "$0 estimated",
+      "details": "Complete Microsoft Learn training and hands-on Foundry lab; a narrow skills credential, not AI-103. AI agent developer, automation engineer, Azure AI associate. Verify assessment availability."
+    },
+    {
+      "id": 6,
+      "when": "Phase 6–7 plus Azure study",
+      "name": "Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103",
+      "fee": "$165",
+      "details": "Build and manage Azure/Foundry solutions, agents, models, security and monitoring; use current study guide and practice assessment. Azure AI engineer, applied AI engineer, AI solutions developer."
+    },
+    {
+      "id": 7,
+      "when": "Phase 7 plus AWS study",
+      "name": "AWS Certified Machine Learning Engineer – Associate",
+      "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+      "fee": "Budget $150 standard; beta $75 if available",
+      "details": "Review MLA-C02 blueprint (updated exam standard rollout expected early 2027); AWS recommends ~1 year hands-on ML services experience. Add SageMaker, Bedrock, data prep, orchestration, deployment, monitoring and IAM labs. ML engineer, MLOps engineer, LLMOps engineer, backend AI developer."
+    },
+    {
+      "id": 8,
+      "when": "Phase 7 plus Kubernetes extension",
+      "name": "Linux Foundation Certified Kubernetes Application Developer (CKAD)",
+      "url": "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/",
+      "fee": "$445",
+      "details": "Extra hands-on Kubernetes practice: pods, services, deployments, configs, storage, health probes, troubleshooting, timed lab. AI platform developer, cloud-native developer, junior MLOps/DevOps; not essential for first AI job."
+    },
+    {
+      "id": 9,
+      "when": "Phase 8 plus security review",
+      "name": "CompTIA SecAI+ (CY0-001) exam voucher",
+      "url": "https://www.globalknowledge.com/en-us/products/comptia/cy0-001",
+      "fee": "~$293 (training partner listing; confirm direct price)",
+      "details": "Study official current objectives and expand threat mitigation, AI governance and security operations labs. Provider recommends 3–4 years IT and 2+ years hands-on cybersecurity; Security+ is a good foundation but verify experience/readiness. AI security analyst, AI security engineer, security automation engineer, AI risk specialist."
+    },
+    {
+      "id": 10,
+      "when": "Longer-term after AI RMF work and CISSP/CISM",
+      "name": "ISACA Advanced in AI Security Management (AAISM)",
+      "url": "https://www.isaca.org/credentialing/aaism",
+      "fee": "$459 member / $599 nonmember, exam only",
+      "details": "Active full CISSP or CISM required; merely passing CISSP does not fulfill certification status. Add enterprise risk/governance and exam practice. AI security governance engineer, AI risk manager, security architect (experience-dependent)."
+    },
+    {
+      "id": 11,
+      "when": "Longer-term after production GCP experience",
+      "name": "Google Cloud Professional Machine Learning Engineer",
+      "url": "https://cloud.google.com/learn/certification/machine-learning-engineer",
+      "fee": "$200",
+      "details": "No formal prereq, but recommends 3+ years industry including 1+ year designing/managing GCP solutions. Add GCP production labs. ML engineer, cloud ML engineer, AI platform engineer."
+    }
+  ]
+}
